@@ -140,7 +140,7 @@ mvn -version
 Open your terminal and execute:
 
 ```bash
-git clone https://github.com/YOUR_GITHUB_USERNAME/playwright-java-automation-training.git
+git clone https://github.com/Ghonem23/playwright-java-automation-training.git
 ```
 
 Navigate to the repository:
@@ -154,8 +154,6 @@ Open it in Visual Studio Code:
 ```bash
 code .
 ```
-
-Replace `YOUR_GITHUB_USERNAME` with the GitHub account that hosts this repository.
 
 ### 3. Follow the Lessons
 
