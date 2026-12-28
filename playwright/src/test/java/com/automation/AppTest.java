@@ -1,11 +1,15 @@
 package com.automation;
 
+package com.automation;
+
 import static org.junit.jupiter.api.Assertions.assertEquals;
-import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.MethodOrderer;
+import org.junit.jupiter.api.Order;
 import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.TestMethodOrder;
 
 import com.microsoft.playwright.Browser;
 import com.microsoft.playwright.BrowserContext;
@@ -13,8 +17,7 @@ import com.microsoft.playwright.BrowserType;
 import com.microsoft.playwright.Page;
 import com.microsoft.playwright.Playwright;
 import com.microsoft.playwright.assertions.PlaywrightAssertions;
-
-
+@TestMethodOrder(MethodOrderer.OrderAnnotation.class)
 public class AppTest {
 
     private Playwright playwright;
@@ -43,7 +46,8 @@ public class AppTest {
         // Navigate to SauceDemo before interacting with its elements.
         page.navigate("https://www.saucedemo.com/");
     }
-
+    
+@Order(1)
 @Test
  void loginUsingCssAndXPath() {
 
@@ -108,10 +112,11 @@ public class AppTest {
         System.out.println("==============================================\n");
     }
 
-@Test
+    @Order(2)
+    @Test
     void addProductToShoppingCart() {
 
-        System.out.println("\n========== TEST 3: ADD PRODUCT TO CART ==========");
+        System.out.println("\n========== TEST 2: ADD PRODUCT TO CART ==========");
 
         // STEP 1: Log in before accessing the inventory page.
         System.out.println("STEP 1: Logging into SauceDemo...");
@@ -179,7 +184,7 @@ public class AppTest {
         System.out.println("STEP 7: Keeping the shopping cart open for observation...");
         page.waitForTimeout(3000);
 
-        System.out.println("RESULT: TEST 3 PASSED!");
+        System.out.println("RESULT: TEST 2 PASSED!");
         System.out.println("=================================================\n");
     }
 
